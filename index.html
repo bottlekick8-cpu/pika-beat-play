@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f95388">
+<title>ピカッとリズム！ · PIKA BEAT!</title>
+  <script type="module" crossorigin src="./assets/index-DWAs2PdN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bl5D2Acd.css">
+</head>
+<body>
+<main id="game" data-mode="home">
+  <div id="bus" aria-hidden="true">
+    <img src="./assets/bus-CJCUa_C1.webp" alt="">
+    <img id="bad" src="./assets/bad-BnHpVJ7i.webp" alt="">
+    <img id="good" src="./assets/good-6M16HyrT.webp" alt="">
+    <img class="right neutral" src="./assets/bus-CJCUa_C1.webp" alt="">
+    <img class="right bad" src="./assets/bad-BnHpVJ7i.webp" alt="">
+    <img class="right good" src="./assets/good-6M16HyrT.webp" alt="">
+  </div>
+  <canvas id="stage"></canvas>
+  <canvas id="effects"></canvas>
+  <button id="play" aria-label="탭하여 시작"></button>
+  <div class="home" id="intro">
+    <img id="title" src="./assets/title-DgQtXUQT.webp" alt="ピカッとリズム！ PIKA BEAT!">
+    <div id="call"><i></i><span>TAP TO START</span><i></i></div>
+  </div>
+  <div class="home" id="track">
+    <div class="disc"><b>♫</b></div>
+    <div><strong>Sakura Express</strong><small><em></em>128 BPM</small></div>
+  </div>
+  <div id="controls">
+    <button id="volume" aria-label="소리 끄기">
+      <svg viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M3 11H8L15 5Q18 3 18 6V26Q18 29 15 27L8 21H3Q1 21 1 19V13Q1 11 3 11Z"/>
+      <path id="waves" d="M22 11Q26 16 22 21M26 6Q34 16 26 26"/><path id="cross" d="M22 12L30 20M30 12L22 20"/></svg>
+    </button>
+    <button id="help" class="home" aria-label="플레이 방법">?</button>
+    <button id="pause" class="playing" aria-label="일시정지"><svg viewBox="0 0 32 32"><path stroke-width="7" d="M10 7V25M22 7V25"/></svg></button>
+  </div>
+  <div id="hud" class="playing">
+    <div class="score"><small>SCORE</small><strong id="points">000000</strong></div>
+    <div id="lane"><div id="target"></div><div id="stream"></div><div id="progress"></div></div>
+    <div id="combo"></div>
+    <div id="judge"></div>
+    <div id="reaction"></div>
+  </div>
+  <div id="end">
+    <div id="quote" lang="ja"></div>
+    <section id="card">
+      <strong id="rank"></strong><div id="total"></div>
+      <div id="stats"></div>
+      <div class="actions"><button class="sub" id="home" aria-label="타이틀로"><svg viewBox="0 0 32 32"><path d="M3 15L16 4L29 15M7 13V28H13V20H19V28H25V13"/></svg></button><button id="again" class="cta">PLAY AGAIN</button></div>
+    </section>
+  </div>
+  <dialog id="panel">
+    <h2 id="heading"></h2>
+    <div id="info">
+      <div class="sample"><span class="note"></span> ← <span class="note"></span> <span class="note"></span></div>
+      동그라미에 노트가 겹치면<br>화면을 탭하거나 <b>Space</b>를 누르세요.
+      <p>왼손 <b>F</b> &nbsp;·&nbsp; 오른손 <b>J</b><br>Perfect 4연속이면 승객들이 응원해요!</p>
+    </div>
+    <button class="cta" id="resume">OK!</button>
+    <button class="sub" id="restart">처음부터</button>
+    <button class="sub" id="exit">타이틀로</button>
+  </dialog>
+</main>
+</body>
+</html>
