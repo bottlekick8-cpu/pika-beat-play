@@ -21,8 +21,8 @@
 <meta name="twitter:image" content="https://bottlekick8-cpu.github.io/pika-beat-play/assets/pika-beat-ribbon-v2.jpg">
 <meta name="twitter:image:alt" content="바닷가를 달리는 버스 안에서 환하게 웃는 분홍 리본의 여성과 피카 비트 로고">
 <link rel="image_src" href="https://bottlekick8-cpu.github.io/pika-beat-play/assets/pika-beat-ribbon-v2.jpg">
-  <script type="module" crossorigin src="./assets/index-CKCkCfHn.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DSukpPvl.css">
+  <script type="module" crossorigin src="./assets/index-CBTflthf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BlojidlZ.css">
 </head>
 <body>
 <main id="game" data-mode="home">
@@ -35,6 +35,8 @@
   <img hidden id="sakura" src="./assets/sakura-Cbk823pU.webp" alt="">
   <img hidden id="seaside" src="./assets/seaside-BQclnDgA.webp" alt="">
   <img hidden id="portraits" src="./assets/atlas-Ct2qTsHs.webp" alt="">
+  <img hidden id="amazed" src="./assets/perfect-C6FxX7ih.webp" alt="">
+  <audio id="perfectLine" preload="none" src="./assets/perfect-DyyEdCV2.mp3"></audio>
   <img hidden id="stamp" src="./assets/palm-ztdSlWmB.png" alt="">
   <audio id="badLine" preload="none" src="./assets/bad-CmFCOGT1.mp3"></audio>
   <audio id="normalLine" preload="none" src="./assets/normal-Dq1MER4K.mp3"></audio>
@@ -44,7 +46,7 @@
   <button id="play" aria-label="탭하여 시작"></button>
   <div class="home" id="intro">
     <img id="title" src="./assets/title-DgQtXUQT.webp" alt="ピカッとリズム！ PIKA BEAT!">
-    <div id="call"><i></i><span>TAP TO START</span><i></i></div>
+    <div id="call"><i></i><span data-i18n="start">TAP TO START</span><i></i></div>
   </div>
   <div class="home" id="track">
     <button id="prev" aria-label="이전 곡">‹</button>
@@ -63,6 +65,12 @@
     </svg> TOP 10
   </button>
   <div id="controls">
+    <label class="home globe">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16H29"/></svg>
+      <select id="language" aria-label="언어">
+        <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="zh">简体中文</option>
+      </select>
+    </label>
     <button id="volume" aria-label="소리 끄기">
       <svg viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M3 11H8L15 5Q18 3 18 6V26Q18 29 15 27L8 21H3Q1 21 1 19V13Q1 11 3 11Z"/>
       <path id="waves" d="M22 11Q26 16 22 21M26 6Q34 16 26 26"/><path id="cross" d="M22 12L30 20M30 12L22 20"/></svg>
@@ -71,11 +79,11 @@
     <button id="pause" class="playing" aria-label="일시정지"><svg viewBox="0 0 32 32"><path stroke-width="7" d="M10 7V25M22 7V25"/></svg></button>
   </div>
   <div id="hud" class="playing">
-    <div class="score"><small>SCORE</small><strong id="points">000000</strong></div>
+    <div class="score"><small data-i18n="points">SCORE</small><strong id="points">000000</strong></div>
     <div id="lane"><div id="target"></div><div id="stream"></div><div id="progress"></div></div>
     <div id="sides">
-      <div id="leftPad"><b>L</b> 왼쪽</div>
-      <div id="rightPad">오른쪽 <b>R</b></div>
+      <div id="leftPad"><b>L</b> <span data-i18n="left">왼쪽</span></div>
+      <div id="rightPad"><span data-i18n="right">오른쪽</span> <b>R</b></div>
     </div>
     <div id="combo"></div>
     <div id="judge"></div>
@@ -87,11 +95,11 @@
     <section id="card">
       <div id="summary"></div><strong id="rank"></strong><div id="total"></div>
       <div id="stats"></div>
-      <div class="actions"><button class="sub" id="home" aria-label="타이틀로"><svg viewBox="0 0 32 32"><path d="M3 15L16 4L29 15M7 13V28H13V20H19V28H25V13"/></svg></button><button id="saveRank" hidden aria-haspopup="dialog">랭킹 등록</button><button id="again" class="cta">PLAY AGAIN</button></div>
+      <div class="actions"><button class="sub" id="home" aria-label="타이틀로"><svg viewBox="0 0 32 32"><path d="M3 15L16 4L29 15M7 13V28H13V20H19V28H25V13"/></svg></button><button id="saveRank" hidden aria-haspopup="dialog">랭킹 등록</button><button id="again" data-i18n="again" class="cta">PLAY AGAIN</button></div>
     </section>
   </div>
   <dialog id="picker" aria-labelledby="pickerTitle">
-    <header><h2 id="pickerTitle">곡 선택</h2><button id="closePicker" aria-label="닫기">×</button></header>
+    <header><h2 id="pickerTitle" data-i18n="pickerTitle">곡 선택</h2><button id="closePicker" aria-label="닫기">×</button></header>
     <div id="tracks"></div>
   </dialog>
   <dialog id="board" aria-labelledby="boardTitle">
@@ -103,31 +111,31 @@
     </div>
     <form id="entry" hidden>
       <label for="nick" id="prompt"></label>
-      <div><input id="nick" placeholder="닉네임 2~10자" maxlength="10" required autocomplete="off" autocapitalize="off" spellcheck="false"><button id="submitRank">등록</button></div>
-      <small>한글·영문·숫자 등 2~10자 · 비속어 금지<br>등록하면 닉네임과 최고 점수가 공개돼요.</small>
+      <div><input id="nick" placeholder="닉네임 2~10자" maxlength="10" required autocomplete="off" autocapitalize="off" spellcheck="false"><button id="submitRank" data-i18n="submitRank">등록</button></div>
+      <small><span data-i18n="rules"></span><br><span data-i18n="public"></span></small>
     </form>
     <div id="notice" role="status"></div>
     <ol id="leaders"></ol>
     <div id="personal" hidden><span id="mine"></span><button id="removeRank">내 기록 삭제</button></div>
-    <footer>이 브라우저의 곡별 최고 기록 1개 · 동점은 등록순</footer>
+    <footer data-i18n="footer">이 브라우저의 곡별 최고 기록 1개 · 동점은 등록순</footer>
   </dialog>
   <dialog id="panel">
     <h2 id="heading"></h2>
     <div id="info">
-      <div class="sample"><span class="note left">L</span> 왼쪽 &nbsp; <span class="note right">R</span> 오른쪽</div>
-      노트가 원에 겹칠 때 뒤통수 중앙을 기준으로<br>
-      빨강은 왼쪽, 파랑은 오른쪽을 탭하세요.
-      <p>왼손 <b>F</b> &nbsp;·&nbsp; 오른손 <b>J</b></p>
-      <p><b>L+R</b>은 양쪽을 동시에 누르세요.<br>금색 구간은 양손 자유 연타! 한 번에 +100점</p>
-      Perfect 4연속이면 승객들이 응원해요!
+      <div class="sample"><span class="note left">L</span> <span data-i18n="left"></span> &nbsp; <span class="note right">R</span> <span data-i18n="right"></span></div>
+      <span data-i18n="how"></span>
+      <p><b data-i18n="hands"></b></p>
+      <p data-i18n="double"></p>
+      <div data-i18n="cheer"></div>
+      <div data-i18n="medal"></div>
       <section id="privacy" hidden>
-        <label><input type="checkbox" id="collect"> 익명 플레이 통계 전송</label>
-        <small>곡, 점수·판정, 플레이 시간, 터치 기기 여부를 임의 브라우저 ID로 구분해 30일간 집계합니다. 끄면 다음 판부터 중단됩니다. 랭킹은 별도로 시작 티켓을 발급하고 등록할 때만 입력 내역을 검증합니다.</small>
+        <label><input type="checkbox" id="collect"> <span data-i18n="privacy"></span></label>
+        <small data-i18n="data"></small>
       </section>
     </div>
     <button class="cta" id="resume">OK!</button>
-    <button class="sub" id="restart">처음부터</button>
-    <button class="sub" id="exit">타이틀로</button>
+    <button class="sub" id="restart" data-i18n="restart">처음부터</button>
+    <button class="sub" id="exit" data-i18n="exit">타이틀로</button>
   </dialog>
 </main>
 </body>
