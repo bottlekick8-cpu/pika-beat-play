@@ -5,19 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#f95388">
 <title>ピカッとリズム！ · PIKA BEAT!</title>
-  <script type="module" crossorigin src="./assets/index-DWAs2PdN.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Bl5D2Acd.css">
+  <script type="module" crossorigin src="./assets/index-Bz_H2cU3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C2fdR0oO.css">
 </head>
 <body>
 <main id="game" data-mode="home">
   <div id="bus" aria-hidden="true">
-    <img src="./assets/bus-CJCUa_C1.webp" alt="">
-    <img id="bad" src="./assets/bad-BnHpVJ7i.webp" alt="">
-    <img id="good" src="./assets/good-6M16HyrT.webp" alt="">
-    <img class="right neutral" src="./assets/bus-CJCUa_C1.webp" alt="">
-    <img class="right bad" src="./assets/bad-BnHpVJ7i.webp" alt="">
-    <img class="right good" src="./assets/good-6M16HyrT.webp" alt="">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="./assets/coachTall-B_BXYmjd.webp"><img id="neutral" src="./assets/coach-C6kDJChi.webp" alt=""></picture>
   </div>
+  <img hidden id="ribbon" src="./assets/ribbon-DycD2Vy-.webp" alt="">
+  <img hidden id="commuter" src="./assets/commuter-DzJQDfXL.webp" alt="">
+  <img hidden id="book" src="./assets/book-dGq3sPpR.webp" alt="">
+  <img hidden id="sakura" src="./assets/sakura-Cbk823pU.webp" alt="">
+  <img hidden id="seaside" src="./assets/seaside-BQclnDgA.webp" alt="">
+  <img hidden id="portraits" src="./assets/atlas-Ct2qTsHs.webp" alt="">
+  <img hidden id="stamp" src="./assets/palm-ztdSlWmB.png" alt="">
   <canvas id="stage"></canvas>
   <canvas id="effects"></canvas>
   <button id="play" aria-label="탭하여 시작"></button>
@@ -26,8 +28,13 @@
     <div id="call"><i></i><span>TAP TO START</span><i></i></div>
   </div>
   <div class="home" id="track">
-    <div class="disc"><b>♫</b></div>
-    <div><strong>Sakura Express</strong><small><em></em>128 BPM</small></div>
+    <button id="prev" aria-label="이전 곡">‹</button>
+    <button id="library" aria-haspopup="dialog" aria-label="곡 목록">
+      <span class="disc"><b>♫</b></span>
+      <span id="song" aria-live="polite"><strong id="songTitle"></strong><small><span class="level" id="level"></span><span id="tempo"></span></small></span>
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </button>
+    <button id="next" aria-label="다음 곡">›</button>
   </div>
   <div id="controls">
     <button id="volume" aria-label="소리 끄기">
@@ -40,24 +47,36 @@
   <div id="hud" class="playing">
     <div class="score"><small>SCORE</small><strong id="points">000000</strong></div>
     <div id="lane"><div id="target"></div><div id="stream"></div><div id="progress"></div></div>
+    <div id="sides">
+      <div id="leftPad"><b>L</b> 왼쪽</div>
+      <div id="rightPad">오른쪽 <b>R</b></div>
+    </div>
     <div id="combo"></div>
     <div id="judge"></div>
     <div id="reaction"></div>
+    <div id="rolling" hidden></div>
   </div>
   <div id="end">
     <div id="quote" lang="ja"></div>
     <section id="card">
-      <strong id="rank"></strong><div id="total"></div>
+      <div id="summary"></div><strong id="rank"></strong><div id="total"></div>
       <div id="stats"></div>
       <div class="actions"><button class="sub" id="home" aria-label="타이틀로"><svg viewBox="0 0 32 32"><path d="M3 15L16 4L29 15M7 13V28H13V20H19V28H25V13"/></svg></button><button id="again" class="cta">PLAY AGAIN</button></div>
     </section>
   </div>
+  <dialog id="picker" aria-labelledby="pickerTitle">
+    <header><h2 id="pickerTitle">곡 선택</h2><button id="closePicker" aria-label="닫기">×</button></header>
+    <div id="tracks"></div>
+  </dialog>
   <dialog id="panel">
     <h2 id="heading"></h2>
     <div id="info">
-      <div class="sample"><span class="note"></span> ← <span class="note"></span> <span class="note"></span></div>
-      동그라미에 노트가 겹치면<br>화면을 탭하거나 <b>Space</b>를 누르세요.
-      <p>왼손 <b>F</b> &nbsp;·&nbsp; 오른손 <b>J</b><br>Perfect 4연속이면 승객들이 응원해요!</p>
+      <div class="sample"><span class="note left">L</span> 왼쪽 &nbsp; <span class="note right">R</span> 오른쪽</div>
+      노트가 원에 겹칠 때 뒤통수 중앙을 기준으로<br>
+      빨강은 왼쪽, 파랑은 오른쪽을 탭하세요.
+      <p>왼손 <b>F</b> &nbsp;·&nbsp; 오른손 <b>J</b></p>
+      <p><b>L+R</b>은 양쪽을 동시에 누르세요.<br>금색 구간은 양손 자유 연타! 한 번에 +100점</p>
+      Perfect 4연속이면 승객들이 응원해요!
     </div>
     <button class="cta" id="resume">OK!</button>
     <button class="sub" id="restart">처음부터</button>
